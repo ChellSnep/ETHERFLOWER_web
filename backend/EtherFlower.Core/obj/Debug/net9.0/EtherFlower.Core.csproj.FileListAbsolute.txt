@@ -1,0 +1,12 @@
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Core\bin\Debug\net9.0\EtherFlower.Core.deps.json
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Core\bin\Debug\net9.0\EtherFlower.Core.dll
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Core\bin\Debug\net9.0\EtherFlower.Core.pdb
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Core\obj\Debug\net9.0\EtherFlower.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Core\obj\Debug\net9.0\EtherFlower.Core.AssemblyInfoInputs.cache
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Core\obj\Debug\net9.0\EtherFlower.Core.AssemblyInfo.cs
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Core\obj\Debug\net9.0\EtherFlower.Core.csproj.CoreCompileInputs.cache
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Core\obj\Debug\net9.0\EtherFlower.Core.sourcelink.json
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Core\obj\Debug\net9.0\EtherFlower.Core.dll
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Core\obj\Debug\net9.0\refint\EtherFlower.Core.dll
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Core\obj\Debug\net9.0\EtherFlower.Core.pdb
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Core\obj\Debug\net9.0\ref\EtherFlower.Core.dll

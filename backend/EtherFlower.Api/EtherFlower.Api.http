@@ -1,0 +1,6 @@
+@EtherFlower.Api_HostAddress = http://localhost:5208
+
+GET {{EtherFlower.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
