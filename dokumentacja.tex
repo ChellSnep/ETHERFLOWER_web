@@ -1,0 +1,103 @@
+\documentclass[fleqn,onecolumn,a4paper,12pt,titlepage]{article}
+\usepackage[showcrop]{geometry}
+\geometry{textheight=25.0cm,textwidth=17.0cm,headheight=3cm,headsep=0.5em}%hmargin=4.2cm
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Latin Modern Roman}[SmallCapsFont={Latin Modern Roman Caps}]
+  \setmonofont{Latin Modern Mono}
+\fi
+\usepackage{graphicx}%[dvips,pdftex]
+\usepackage{amssymb}
+\usepackage{amsmath}%centertags
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{float}
+\usepackage[final]{listingsutf8}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage{datetime2}
+\usepackage{enumitem}
+\usepackage{blindtext}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+
+\pagestyle{fancy}
+\fancyfoot[L,R]{\tiny{\texttt{\symbol{64}}  built: \today{} at \DTMcurrenttime}} 
+
+\begin{document}
+
+\begin{titlepage}
+    \includegraphics[width=0.25\textwidth]{logo_kia.png}\par\vspace{3cm}
+    \centering
+    {\LARGE \textsc{Wstępny opis projektu} \par}
+    \vspace{2cm}
+    {\Large \textsc{Integrowanie aplikacji .NET z systemami baz danych} \par} % NALEŻY UZUPEŁNIĆ
+    \vfill
+    Michael Żegleń $-$ 179660 \par % NALEŻY UZUPEŁNIĆ
+    \vspace{2cm}
+    {\large {\today} \par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%===================================================================================================================
+
+\section*{Opis}
+\phantomsection\addcontentsline{toc}{section}{Opis}
+Celem projektu jest stworzenie strony internetowej, która będzie jednocześnie wizytówką systemu, sklepem z produktami powiązanymi z systemem oraz darmową biblioteką materiałów do pobrania dla system TableTop RPG \textbf{EtherFlower}.
+
+Strona ma:
+\begin{itemize}
+    \item przedstawiać świat, zasady i klimat systemu \textbf{EtherFlower},
+    \item umożliwiać zakup podręcznika oraz produktów dodatkowych,
+    \item udostępniać darmowy PDF (np. wersję startową, podstawowe zasady, karty postaci) do przeglądania online i pobrania.
+\end{itemize}
+
+\subsection*{User case}
+\phantomsection\addcontentsline{toc}{subsection}{User case}
+
+\textbf{Gość} - przeglada kontent strony, pobierać darmowe materiały oraz składanie zamówień bez potrzeby zakładania konta \\
+\textbf{Klient} (zalogowany użytkownik) - dodatkowo ma historię zamówień i zapamiętane dane \\
+\textbf{Administrator} - zarządza produktami, materiałami oraz zmianie statusu zamówień.
+
+%===================================================================================================================
+
+\section*{Architektura}
+\phantomsection\addcontentsline{toc}{section}{Architektura}
+\textbf{Frontend:} Framework SvelteKit, TypeScript, Tailwind CSS \\
+\textbf{Backend:} C\# / ASP.NET Core Web API \\
+\textbf{Baza danych:} PostgreSQL
+
+\subsection*{Przepływ danych}
+\phantomsection\addcontentsline{toc}{subsection}{Przepływ danych}
+
+System ma architekturę trójwarstwową. Przeglądarka komunikuje się wyłącznie z~serwerem SvelteKit, który renderuje strony po stronie serwera (SSR) i~w~funkcjach \kod{load} pobiera dane z~REST API. API przetwarza żądania, korzysta z~EF Core do komunikacji z~PostgreSQL i~zwraca dane w~formacie JSON. Pliki PDF są przechowywane na dysku serwera, a~w~bazie zapisywane są wyłącznie ich metadane.
+ 
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,align=center,minimum height=1.25cm,text width=2.55cm,font=\small},
+  arr/.style={-{Stealth},thick}]
+  \node[box] (br) {Przeglądarka};
+  \node[box,right=1.15cm of br] (sk) {SvelteKit\\(Node, SSR)\\port 5173};
+  \node[box,right=1.15cm of sk] (api) {ASP.NET Core\\Web API\\port 5080};
+  \node[box,right=1.15cm of api] (db) {PostgreSQL\\port 5432};
+  \node[box,below=0.8cm of api] (fs) {Pliki PDF\\(\kod{storage/pdf})};
+  \draw[arr] (br) -- node[above,font=\scriptsize]{HTML} (sk);
+  \draw[arr] (sk) -- node[above,font=\scriptsize]{JSON} (api);
+  \draw[arr] (api) -- node[above,font=\scriptsize]{EF Core} (db);
+  \draw[arr] (api) -- (fs);
+\end{tikzpicture}
+\label{fig:arch}
+\end{figure}
+
+
+\end{document}
