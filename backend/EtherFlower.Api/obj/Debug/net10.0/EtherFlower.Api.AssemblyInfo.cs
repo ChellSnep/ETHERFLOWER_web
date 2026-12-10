@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EtherFlower.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+43b004278d36f7ab5266b27611b4a6987d395499")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a7269be4b2fb7c3f11fd9378c9fc7cbfb911d413")]
 [assembly: System.Reflection.AssemblyProductAttribute("EtherFlower.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EtherFlower.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using EtherFlower.Api.Extensions;
+using EtherFlower.Api.Storage;
 using EtherFlower.Infrastructure;
 using Scalar.AspNetCore;
 
@@ -14,6 +15,9 @@ builder.Services
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddOpenApi();
 builder.Services.AddInfrastructure(connectionString);
+
+builder.Services.Configure<StorageOptions>(builder.Configuration.GetSection("Storage"));
+builder.Services.AddSingleton<PdfStorage>();
 
 var app = builder.Build();
 

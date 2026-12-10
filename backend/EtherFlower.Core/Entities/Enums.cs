@@ -1,6 +1,6 @@
 namespace EtherFlower.Core.Entities;
 
-public enum LoreSection { World, Rules, Atmosphere }
+public enum LoreSection { World, Rules, Classes}
 
 public enum ProductType { Physical, Digital }
 
