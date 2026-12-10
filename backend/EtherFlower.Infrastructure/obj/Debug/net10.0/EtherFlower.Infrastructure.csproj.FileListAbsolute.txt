@@ -1,0 +1,16 @@
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Infrastructure\bin\Debug\net10.0\EtherFlower.Infrastructure.deps.json
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Infrastructure\bin\Debug\net10.0\EtherFlower.Infrastructure.dll
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Infrastructure\bin\Debug\net10.0\EtherFlower.Infrastructure.pdb
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Infrastructure\bin\Debug\net10.0\EtherFlower.Core.dll
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Infrastructure\bin\Debug\net10.0\EtherFlower.Core.pdb
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Infrastructure\obj\Debug\net10.0\EtherFlower.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Infrastructure\obj\Debug\net10.0\EtherFlower.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Infrastructure\obj\Debug\net10.0\EtherFlower.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Infrastructure\obj\Debug\net10.0\EtherFlower.Infrastructure.AssemblyInfo.cs
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Infrastructure\obj\Debug\net10.0\EtherFlower.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Infrastructure\obj\Debug\net10.0\EtherFlower.Infrastructure.sourcelink.json
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Infrastructure\obj\Debug\net10.0\EtherFlo.20202762.Up2Date
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Infrastructure\obj\Debug\net10.0\EtherFlower.Infrastructure.dll
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Infrastructure\obj\Debug\net10.0\refint\EtherFlower.Infrastructure.dll
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Infrastructure\obj\Debug\net10.0\EtherFlower.Infrastructure.pdb
+C:\Users\Ermes\Documents\GitHub\ETHERFLOWER_web\backend\EtherFlower.Infrastructure\obj\Debug\net10.0\ref\EtherFlower.Infrastructure.dll
