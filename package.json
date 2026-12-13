@@ -6,7 +6,10 @@
     "setup": "npm install && npm install --prefix frontend && dotnet restore backend",
     "dev": "concurrently -k -n api,web -c cyan,magenta \"dotnet watch --project backend/EtherFlower.Api --non-interactive\" \"npm run dev --prefix frontend -- --open\"",
     "db:migration": "cross-env ASPNETCORE_ENVIRONMENT=Development dotnet ef migrations add --project backend/EtherFlower.Infrastructure --startup-project backend/EtherFlower.Api --output-dir Data/Migrations",
-    "db:update": "cross-env ASPNETCORE_ENVIRONMENT=Development dotnet ef database update --project backend/EtherFlower.Infrastructure --startup-project backend/EtherFlower.Api"
+    "db:update": "cross-env ASPNETCORE_ENVIRONMENT=Development dotnet ef database update --project backend/EtherFlower.Infrastructure --startup-project backend/EtherFlower.Api",
+    "predev": "docker compose up -d --wait db",
+    "db:reset": "docker compose down -v && docker compose up -d --wait db",
+    "docker:full": "docker compose --profile full up --build"
   },
   "repository": {
     "type": "git",

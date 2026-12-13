@@ -1,0 +1,6 @@
+.git
+**/bin
+**/obj
+**/node_modules
+**/.svelte-kit
+frontend/build
