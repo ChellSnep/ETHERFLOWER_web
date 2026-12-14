@@ -1,7 +1,6 @@
 name: etherflower
 
 services:
-  # Sama baza – wystarcza do pracy z `npm run dev`.
   db:
     image: postgres:17
     restart: unless-stopped
@@ -10,7 +9,7 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD:-ether_dev}
       POSTGRES_DB: etherflower
     ports:
-      - "127.0.0.1:5433:5432"   # 5433, żeby nie kolidować z PostgreSQL zainstalowanym w systemie
+      - "127.0.0.1:5433:5432"   # dla pgAdmin i `dotnet ef` z komputera; 5433, żeby nie kolidować z lokalnym PostgreSQL
     volumes:
       - dbdata:/var/lib/postgresql/data
     healthcheck:
@@ -19,9 +18,7 @@ services:
       timeout: 3s
       retries: 10
 
-  # Cała aplikacja w kontenerach – uruchamiana tylko z profilem "full" (np. na pokaz).
   api:
-    profiles: ["full"]
     build:
       context: .
       dockerfile: backend/Dockerfile
@@ -39,7 +36,6 @@ services:
         condition: service_healthy
 
   web:
-    profiles: ["full"]
     build:
       context: .
       dockerfile: frontend/Dockerfile
