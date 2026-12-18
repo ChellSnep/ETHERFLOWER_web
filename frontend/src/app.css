@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+@theme {
+	--font-sans: 'DM Sans', system-ui, sans-serif;
+}
+
+@layer base {
+	html {
+		color-scheme: light;
+	}
+	body {
+		@apply bg-white font-sans text-lg text-neutral-900 antialiased;
+	}
+	:focus-visible {
+		@apply outline-2 outline-offset-2 outline-black;
+	}
+}
+
+/* Treść artykułów (Markdown renderowany na serwerze) */
+.markdown {
+	@apply max-w-2xl leading-relaxed;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+	@apply mt-10 mb-3 font-bold tracking-tight;
+}
+.markdown h1 { @apply text-4xl; }
+.markdown h2 { @apply text-3xl; }
+.markdown h3 { @apply text-2xl; }
+.markdown p { @apply my-4; }
+.markdown ul { @apply my-4 list-disc pl-6; }
+.markdown ol { @apply my-4 list-decimal pl-6; }
+.markdown a { @apply underline underline-offset-2 hover:text-neutral-600; }
+.markdown blockquote { @apply my-4 border-l-2 border-neutral-300 pl-4 italic; }
+.markdown code { @apply rounded bg-neutral-100 px-1.5 py-0.5 text-base; }
+.markdown pre { @apply my-4 overflow-x-auto rounded bg-neutral-100 p-4; }
+.markdown pre code { @apply bg-transparent p-0; }
