@@ -1,4 +1,5 @@
 using EtherFlower.Core.Entities;
+using EtherFlower.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -15,5 +16,7 @@ public class ResourceDownloadConfiguration : IEntityTypeConfiguration<ResourceDo
 
         // Pod statystyki: pobrania danego materiału w zadanym okresie.
         b.HasIndex(d => new { d.ResourceId, d.DownloadedAt });
+
+        b.HasOne<AppUser>().WithMany().HasForeignKey(d => d.UserId).OnDelete(DeleteBehavior.SetNull);
     }
 }

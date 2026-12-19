@@ -27,8 +27,13 @@ services:
       ConnectionStrings__Default: Host=db;Port=5432;Database=etherflower;Username=ether;Password=${DB_PASSWORD:-ether_dev}
       Storage__PdfPath: /app/storage/pdf
       FrontendUrl: http://localhost:5173
+      # Podpisywanie tokenów JWT – w prawdziwym wdrożeniu ustaw własny JWT_KEY (min. 32 znaki) w pliku .env.
+      Jwt__Key: ${JWT_KEY:-etherflower-dev-only-key-change-me-0123456789}
+      # Konto administratora tworzone przy starcie API. Zmień dane w pliku .env.
+      Admin__Email: ${ADMIN_EMAIL:-admin@etherflower.local}
+      Admin__Password: "${ADMIN_PASSWORD:-Admin12345}"
     volumes:
-      - ./storage/pdf:/app/storage/pdf:ro
+      - ./storage/pdf:/app/storage/pdf
     ports:
       - "5080:8080"
     depends_on:
@@ -42,6 +47,7 @@ services:
     environment:
       API_URL: http://api:8080
       ORIGIN: http://localhost:5173
+      BODY_SIZE_LIMIT: 25M   # pozwala przesyłać pliki PDF (domyślnie adapter-node przyjmuje tylko 512 KB)
     ports:
       - "5173:3000"
     depends_on:

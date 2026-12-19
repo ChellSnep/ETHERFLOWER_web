@@ -1,4 +1,5 @@
 using EtherFlower.Core.Entities;
+using EtherFlower.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -18,5 +19,9 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
 
         b.HasIndex(o => o.Email);
         b.HasIndex(o => o.CreatedAt);
+        b.HasIndex(o => o.UserId);
+
+        // Konto użytkownika jest opcjonalne; po usunięciu konta zamówienia zostają (user_id = NULL).
+        b.HasOne<AppUser>().WithMany().HasForeignKey(o => o.UserId).OnDelete(DeleteBehavior.SetNull);
     }
 }

@@ -1,4 +1,4 @@
-import type { ResourceType } from './types.js';
+import type { OrderStatus, ProductType, ResourceType } from './types.js';
 
 export function formatBytes(bytes: number): string {
 	if (bytes < 1024) return `${bytes} B`;
@@ -18,3 +18,24 @@ const resourceTypeLabels: Record<ResourceType, string> = {
 };
 
 export const resourceTypeLabel = (type: ResourceType) => resourceTypeLabels[type];
+
+const priceFormat = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' });
+
+export const formatPrice = (amount: number): string => priceFormat.format(amount);
+
+const productTypeLabels: Record<ProductType, string> = {
+	Physical: 'Wersja drukowana',
+	Digital: 'Wersja cyfrowa'
+};
+
+export const productTypeLabel = (type: ProductType) => productTypeLabels[type];
+
+const orderStatusLabels: Record<OrderStatus, string> = {
+	New: 'Nowe',
+	Paid: 'Opłacone',
+	Shipped: 'Wysłane',
+	Completed: 'Zrealizowane',
+	Cancelled: 'Anulowane'
+};
+
+export const orderStatusLabel = (status: OrderStatus) => orderStatusLabels[status];

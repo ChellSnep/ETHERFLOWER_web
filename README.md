@@ -57,3 +57,17 @@ dotnet ef migrations add NazwaMigracji --project backend/EtherFlower.Infrastruct
 ```
 
 Migracje stosują się same przy starcie API.
+
+## Konta i logowanie
+
+Użytkownicy rejestrują się na `/rejestracja` i logują na `/logowanie`. Hasła są w bazie tylko jako hash (ASP.NET Core Identity), a po zalogowaniu API wydaje token JWT, który serwer SvelteKit trzyma w ciasteczku `httpOnly`.
+
+Przy pierwszym starcie API tworzy role `Admin` i `Customer` oraz konto administratora. Domyślne dane są w `docker-compose.yml` (`admin@etherflower.local` / `Admin12345`) i służą tylko do pracy lokalnej. Własne wartości ustaw w pliku `.env` obok `docker-compose.yml`:
+
+```
+ADMIN_EMAIL=twoj@adres.pl
+ADMIN_PASSWORD=TwojeHaslo123
+JWT_KEY=dlugi-losowy-ciag-min-32-znaki
+```
+
+Uruchamiając API poza Dockerem (`dotnet run`), ustaw zmienną `Jwt__Key` (min. 32 znaki) oraz opcjonalnie `Admin__Email` i `Admin__Password`.

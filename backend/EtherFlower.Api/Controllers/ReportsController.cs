@@ -1,11 +1,14 @@
 using EtherFlower.Api.Contracts;
+using EtherFlower.Core;
 using EtherFlower.Infrastructure.Data;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace EtherFlower.Api.Controllers;
 
 [ApiController]
+[Authorize(Roles = Roles.Admin)]
 [Route("api/reports")]
 public class ReportsController(EtherFlowerDbContext db) : ControllerBase
 {

@@ -1,4 +1,5 @@
 using EtherFlower.Api.Contracts;
+using EtherFlower.Api.Extensions;
 using EtherFlower.Api.Storage;
 using EtherFlower.Core.Entities;
 using EtherFlower.Infrastructure.Data;
@@ -61,7 +62,7 @@ public class ResourcesController(EtherFlowerDbContext db, PdfStorage storage) : 
 
         if (!inline)
         {
-            db.ResourceDownloads.Add(new ResourceDownload { ResourceId = resource.Id });
+            db.ResourceDownloads.Add(new ResourceDownload { ResourceId = resource.Id, UserId = User.GetUserId() });
             await db.SaveChangesAsync(ct);
         }
 

@@ -4,7 +4,7 @@
 	import { page } from '$app/state';
 	import type { LayoutProps } from './$types';
 
-	let { children }: LayoutProps = $props();
+	let { children, data }: LayoutProps = $props();
 
 	const links = [
 		{ href: '/', label: 'Home' },
@@ -23,7 +23,18 @@
 </svelte:head>
 
 <header class="mx-auto max-w-5xl px-6 pt-8">
-	<a href="/" class="block text-center text-4xl font-bold tracking-tight sm:text-5xl">EtherFlower</a>
+	<div class="flex justify-end gap-5 text-sm">
+		{#if data.user}
+			<a href="/konto" class="hover:underline">{data.user.displayName}</a>
+			<form method="post" action="/wyloguj">
+				<button type="submit" class="hover:underline">Wyloguj</button>
+			</form>
+		{:else}
+			<a href="/logowanie" class="hover:underline">Zaloguj</a>
+			<a href="/rejestracja" class="hover:underline">Załóż konto</a>
+		{/if}
+	</div>
+	<a href="/" class="mt-4 block text-center text-4xl font-bold tracking-tight sm:text-5xl">EtherFlower</a>
 	<nav
 		aria-label="Główna nawigacja"
 		class="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-2 border-b border-neutral-300 pb-5"

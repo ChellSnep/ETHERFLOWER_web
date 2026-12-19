@@ -8,12 +8,14 @@ import type { RequestHandler } from './$types';
  *  - /biblioteka/{slug}/plik           → podgląd (API: inline=true, nie liczy się jako pobranie)
  *  - /biblioteka/{slug}/plik?pobierz   → pobranie (API zapisuje je w tabeli resource_downloads)
  */
-export const GET: RequestHandler = async ({ params, url, fetch }) => {
+export const GET: RequestHandler = async ({ params, url, fetch, locals }) => {
 	const download = url.searchParams.has('pobierz');
 
 	let res: Response;
 	try {
-		res = await fetch(`${API_URL}/api/resources/${encodeURIComponent(params.slug)}/file?inline=${!download}`);
+		res = await fetch(`${API_URL}/api/resources/${encodeURIComponent(params.slug)}/file?inline=${!download}`, {
+			headers: locals.token ? { authorization: `Bearer ${locals.token}` } : undefined
+		});
 	} catch {
 		error(503, 'Serwer danych jest chwilowo niedostępny.');
 	}

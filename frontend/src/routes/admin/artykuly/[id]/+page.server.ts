@@ -1,0 +1,28 @@
+import { fail, redirect } from '@sveltejs/kit';
+import { apiGet } from '#lib/server/api.js';
+import { adminRequest, failStatus, parseLoreForm } from '#lib/server/admin.js';
+import type { AdminLore } from '#lib/types.js';
+import type { Actions, PageServerLoad } from './$types';
+
+export const load: PageServerLoad = async ({ params, fetch, locals }) => ({
+	article: await apiGet<AdminLore>(`/api/admin/lore/${encodeURIComponent(params.id)}`, fetch, locals.token)
+});
+
+export const actions: Actions = {
+	save: async (event) => {
+		const { values, body, error } = parseLoreForm(await event.request.formData());
+		if (error) return fail(400, { message: error, values });
+
+		const result = await adminRequest(event, 'PUT', `/api/admin/lore/${encodeURIComponent(event.params.id)}`, body);
+		if (!result.ok) return fail(failStatus(result.status), { message: result.message, values });
+
+		return { saved: true };
+	},
+
+	delete: async (event) => {
+		const result = await adminRequest(event, 'DELETE', `/api/admin/lore/${encodeURIComponent(event.params.id)}`);
+		if (!result.ok) return fail(failStatus(result.status), { message: result.message, deleteError: true });
+
+		redirect(303, '/admin/artykuly');
+	}
+};
