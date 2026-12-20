@@ -39,3 +39,6 @@ app.MapControllers();
 app.MapGet("/", () => Results.Redirect("/scalar")).ExcludeFromDescription();
 
 app.Run();
+
+// Udostępnia klasę Program projektowi testów (WebApplicationFactory<Program>).
+public partial class Program;
